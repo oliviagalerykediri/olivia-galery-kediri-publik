@@ -10,8 +10,9 @@ Tekan tulisan **⬇ Download** di bawah ini, file APK langsung terunduh ke HP. T
 
 1. **Pejuh & Olivia AI v1.4** — burung hidup di layar HP
    [⬇ Download Pejuh-Olivia-AI.apk](https://github.com/oliviagalerykediri/olivia-galery-kediri-publik/raw/refs/heads/main/aplikasi/Pejuh-Olivia-AI.apk)
-2. **Satu Pintu Olivia v1.7** — sinkron web live, ada Nota
+2. **Satu Pintu Olivia v1.8** — sinkron web live, ada Nota Privat khusus Olivia (login Netlify sekali)
    [⬇ Download Satu-Pintu-Olivia.apk](https://github.com/oliviagalerykediri/olivia-galery-kediri-publik/raw/refs/heads/main/aplikasi/Satu-Pintu-Olivia.apk)
+   Tab Nota Privat hanya untuk Olivia; akses privat tidak dibagikan ke publik. Lihat [PANDUAN-NOTA-PRIVAT.md](PANDUAN-NOTA-PRIVAT.md).
 3. **Studio AI Pro** — sinkron web live
    [⬇ Download Studio-AI-Pro.apk](https://github.com/oliviagalerykediri/olivia-galery-kediri-publik/raw/refs/heads/main/aplikasi/Studio-AI-Pro.apk)
 4. **Browser Ringan Olivia v2.1** — Mode Developer ala Kiwi
