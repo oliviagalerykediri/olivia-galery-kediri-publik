@@ -1,0 +1,61 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tab Baru — Browser Ringan Olivia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#f5e6c8;font-family:system-ui,sans-serif;padding:34px 18px 28px;max-width:760px;margin:auto}
+.logo{text-align:center;margin:14px 0 4px}.logo .ring{display:inline-flex;width:74px;height:74px;border-radius:50%;background:conic-gradient(#c9a227,#7a5c14,#e8c877,#c9a227);align-items:center;justify-content:center;font-size:34px}
+h1{font-family:Georgia,serif;color:#e8c877;font-size:30px;margin:12px 0 2px;text-align:center}
+.sub{color:#b8a888;text-align:center;margin-bottom:24px;font-size:14px}
+form{display:flex;gap:8px;background:#17171f;border:1px solid #8a6d2f;border-radius:28px;padding:5px}
+form select{background:transparent;color:#e8c877;border:0;font-size:14px;max-width:104px}
+form input{flex:1;background:transparent;border:0;color:#fff;font-size:16px;padding:10px 6px;outline:none;min-width:0}
+form button{padding:11px 20px;border-radius:24px;border:0;background:#c9a227;color:#111;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:26px}
+a.card{background:#17171f;border:1px solid #4a3d1e;border-radius:16px;padding:18px 8px;color:#f5e6c8;text-decoration:none;text-align:center;font-size:13px}
+a.card b{display:flex;width:46px;height:46px;margin:0 auto 9px;border-radius:50%;background:#241f12;align-items:center;justify-content:center;font-size:22px}
+.add{margin-top:16px;text-align:center}button.ghost{background:transparent;border:1px dashed #8a6d2f;color:#e8c877;padding:10px 18px;border-radius:22px}
+.note{color:#9a8c6c;font-size:13px;margin-top:26px;line-height:1.65}
+</style></head>
+<body>
+<div class="logo"><span class="ring">🌐</span></div>
+<h1>Browser Ringan Olivia</h1>
+<div class="sub">Sedetail Chrome · tetap ringan · mode desktop</div>
+<form id="f"><select id="engine">
+<option value="https://www.google.com/search?q=">Google</option>
+<option value="https://www.bing.com/search?q=">Bing</option>
+<option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+<option value="https://search.brave.com/search?q=">Brave</option>
+</select><input id="q" placeholder="Cari atau ketik alamat…" autocomplete="off"><button>Cari</button></form>
+<div class="grid" id="grid">
+<a class="card" href="https://satu-pintu-olivia.netlify.app/"><b>🚪</b>Satu Pintu</a>
+<a class="card" href="https://olivia-galery-kediri.netlify.app/"><b>🛍️</b>Katalog Olivia</a>
+<a class="card" href="https://nota-oliviagalery.netlify.app/"><b>🧾</b>Nota Online</a>
+<a class="card" href="https://olivia-studio7.netlify.app/"><b>🎬</b>Studio AI Pro</a>
+<a class="card" href="https://www.google.com/"><b>G</b>Google</a>
+<a class="card" href="https://www.youtube.com/"><b>▶️</b>YouTube</a>
+<a class="card" href="https://www.facebook.com/"><b>f</b>Facebook</a>
+<a class="card" href="https://shopee.co.id/"><b>S</b>Shopee</a>
+<a class="card" href="https://github.com/"><b>🐙</b>GitHub</a>
+</div>
+<div class="add"><button class="ghost" id="addBtn">＋ Tambah pintasan</button></div>
+<p class="note">Menu ⋮ berisi riwayat, unduhan, bookmark, daftar baca, simpan offline, mode baca, terjemah, tangkap layar, cetak/PDF, setelan, buka <b>index.html</b> / folder website, dan Mode Developer ala Kiwi. Ekstensi Chrome (.crx) tidak didukung mesin WebView Android — penggantinya Userscript Manager.</p>
+<script>
+var f=document.getElementById('f'),q=document.getElementById('q'),en=document.getElementById('engine');
+en.value=localStorage.getItem('engine')||en.value;
+en.onchange=function(){localStorage.setItem('engine',en.value)};
+f.onsubmit=function(e){e.preventDefault();var v=q.value.trim();if(!v)return;
+ if(v.indexOf('.')>0&&v.indexOf(' ')<0&&v.indexOf('http')!==0)location.href='https://'+v;
+ else if(v.indexOf('http')===0)location.href=v;
+ else location.href=en.value+encodeURIComponent(v)};
+var grid=document.getElementById('grid');
+function renderCustom(){var list=[];try{list=JSON.parse(localStorage.getItem('shortcuts')||'[]')}catch(e){}
+ list.forEach(function(s){var a=document.createElement('a');a.className='card';a.href=s.url;
+  a.innerHTML='<b>⭐</b>';a.appendChild(document.createTextNode(s.name));
+  a.oncontextmenu=function(ev){ev.preventDefault();if(confirm('Hapus pintasan '+s.name+'?')){
+   list=list.filter(function(x){return x.url!==s.url});localStorage.setItem('shortcuts',JSON.stringify(list));location.reload()}};
+  grid.appendChild(a)})}
+renderCustom();
+document.getElementById('addBtn').onclick=function(){var name=prompt('Nama pintasan:');if(!name)return;
+ var url=prompt('Alamat (https://…):');if(!url)return;if(url.indexOf('http')!==0)url='https://'+url;
+ var list=[];try{list=JSON.parse(localStorage.getItem('shortcuts')||'[]')}catch(e){}
+ list.push({name:name,url:url});localStorage.setItem('shortcuts',JSON.stringify(list));location.reload()};
+</script>
+</body></html>
