@@ -1,0 +1,25 @@
+# Cost Optimization — Validation Detail (Step 3)
+
+Detail for `shared/cost-optimization.md` Step 3: applying levers one at a time, measuring, and the no-eval endgame. Open it when applying or validating a lever, or when the project has no outcome check.
+
+## Apply, measure, keep or revert — one lever at a time
+
+- Work down the ranked shortlist to decide which levers earn a diff — but **apply shortlisted levers in the § 2 order** (free wins → effort/budgets → model), not in savings-rank order: the ranking decides inclusion and where the eval budget goes; the § 2.x numbering decides sequence. Each lever that earns a place becomes **its own diff** (one lever per diff, so a revert is clean and effects attribute), applied and then measured: re-run the eval covering that lever's traffic class, and read pass rate and cost per task together against the previous kept configuration (the baseline for the first lever only). A lever that saves money and gives back accuracy is not an optimization — revert it and record why. A lever touching a path no eval covers cannot be validated by the eval you have: a free win there is measured on cost only, and said so; a tradeoff there stays an unapplied proposal (main file Step 0, item 2's marking rule).
+- **Ask for the measurement budget once, not per run.** Present the validation plan with its total expected runs and cost — an effort sweep is several configurations at several trials each — and get it approved as a budget; within an approved budget, individual runs need no fresh approval. A shadow-run on live traffic roughly doubles production spend while it runs: it is its own approval.
+- **Never keep or revert on a one-case swing.** Repeat trials within the approved budget until the decision clears the noise. The published bar — around fifty cases and at least five trials per configuration — is the standard for the production cutover; a smaller project eval is acceptable for per-lever decisions when trials are repeated. And validating a caching diff needs a warm cache: run the sample sequentially and measure from the second request on, or the 1.25x writes dominate and the free win reads as a regression.
+- Keep-or-revert is decided locally, on the eval evidence. Shadow-run the winning configuration on live traffic before cutover, keep the eval running after it, and confirm the savings in the usage and cost reports **after** cutover — only where the traffic is attributable (main file Step 1's shared-key caveat applies to the confirmation read too).
+- Expect most levers not to fit any given workload. On the cookbook's worked example, most didn't earn a place — tool schemas too small for tool search, loops too short for editing or compaction, no numeric work for code execution — and the levers that came closest on cost each gave back a correct answer. The profile from Step 1 exists so optimization isn't blind.
+- Plot configurations as score versus cost per task and take the Pareto frontier — that is what the cutover decision reads from.
+
+## When the user can provide no outcome check at all
+
+Free wins become cost-only-measured diffs (or proposals, if no spend is approved), tradeoffs stay unapplied proposals carrying the published expectations, and offer a manual before/after spot-check of a handful of real answers — the user's review gates free wins, never a tradeoff. For an effort sweep specifically, a cost-only run is still worth offering: the same matrix with no pass-rate column, reporting per task the outputs at each setting laid side by side — exactly what the user needs in front of them to judge quality themselves. State plainly in the report which mode ran, and do not invent a grader to fill the gap. If the application doesn't log usage, adding `response.usage` logging is itself a free-win diff, and it is the measurement channel for everything after it when there is no Admin API key.
+
+## Minimal eval recipe
+
+The cheapest thing that clears a tradeoff lever, so "needs an eval" is a next step rather than a dead end. Offer to build it with the user:
+
+- **Inputs**: a fixed set of ~20-30 real requests pulled from production logs or written by the user — enough for per-lever keep/revert decisions (the ~50-case bar above is for the final production cutover). Freeze them; every config runs the identical set.
+- **Judgment per output**: whichever is cheapest for the workload — golden answers to diff against, a short rubric the user scores each output on, or an automated checker (tests pass, JSON validates, required fields present). A model-graded judge is acceptable when nothing cheaper exists, but it is itself an approved API spend.
+- **Runner**: a script that runs the frozen inputs through one config, records each output plus `response.usage`, and reports pass rate and cost per task. Each config is one invocation; the sweep is a loop over configs.
+- **Cost and approval**: estimate it (inputs × configs × baseline cost per task) and get the user's go-ahead before running — this is real API spend under the standing approval rule.

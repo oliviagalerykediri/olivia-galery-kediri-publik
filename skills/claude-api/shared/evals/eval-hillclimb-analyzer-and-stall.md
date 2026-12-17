@@ -1,0 +1,30 @@
+# Hill-Climb Analyzer and Stall Categorization — Detail
+
+Detail for `eval-hillclimb.md` Step 4 (Analyze) and Step 4.5 (when the loop stalls). Read it before spawning an analyzer subagent or categorizing a stalled loop. The analyzer receives only the train-split inputs listed in Step 4; it scans the scores to pick which transcripts to read and reads however it likes — sort by the target metric, diff low vs high scorers, correlate across metrics, spot cases stuck flat across rounds — and returns a proposed change with a short rationale citing the specific traces motivating it, saved to `vN/change.md`. A fresh subagent each round keeps the outer session from accumulating transcript content in its own context.
+
+## Analyzer prompt sketch
+
+> Here is the current `<artifact>` we are iterating on. Below are the train-split rows from `results.jsonl` (each case's full `grade` dict) and the corresponding transcripts. **This round's target is `<metric>` (`<higher|lower>` is better); `<guardrail metrics>` must not regress.** The off-limits list is: `<...>`. Find the cases doing worst on `<metric>`, plus a couple doing best for contrast; name the single behavior that most often costs it, and propose **one** concrete change to the artifact as a unified diff; it may touch several places, but every hunk must serve that one behavior. Say how many cases show the behavior and how much `<metric>` it costs across them — a fix can gain no more than that. The noise floor on `<metric>` is about `<±X>`: if a full fix would still land inside it, say so instead of proposing a change; otherwise fix the behavior at its root (rewrite the section that causes it, add the missing rule or capability) rather than rewording a line. For every trace you cite as evidence, **quote the relevant lines verbatim** and append its trace file path (`<vN>/traces/<case_id>_rep<k>.json`) — and, if `report.html` was built by the full viewer, the deep link `report.html#tab=transcript&ex=<case_id>&cmp=<vN>&rrep=<k>` — so the user can open that exact rep with one click. Do not reference test cases.
+
+When reading `trajectory/scores.tsv` to pick focus cases, filter to **train rows only** — feeding test-row movement back into the change proposal is a leak of the held-out signal.
+
+## Step 4.5 bucket table
+
+Spawn a fresh analyzer subagent (same isolation as Step 4's Analyze) to bucket every remaining train-split failure by root cause, reading each transcript far enough to tell which:
+
+| Bucket | Tell | What to do instead of another content round |
+|---|---|---|
+| **Artifact gap** | Model never had the fact it needed; transcript shows it guessing or searching | This is the loop's home turf — keep going |
+| **Grader disagreement** | Model's output looks correct to you but the grader marks it wrong; or the prompt and the rubric ask for different things | Fix the grader, then re-grade *every* variant in place from stored outputs. Before overwriting, compare old vs new grades — how many cases moved, and did the variant ranking change? If the previous best is still the best and its lead over baseline held, keep going. If the ranking flipped or the lead collapsed to noise, the prior rounds were tuned to the wrong signal: show the before/after table and propose restarting the loop from baseline. |
+| **Harness / infra** | Case errored before the model produced a scorable output — auth failure, timeout, rate-limit, env setup. Some harnesses *score* the failure instead of erroring it: zero-scored cases whose transcripts carry infra markers (retries exhausted, stall ceilings, empty outputs) belong here too | Fix the harness; exclude errored cases from the denominator until then. For scored-in zeros, decide the handling rule before comparing scores |
+| **Structural** | The content exists in the artifact but the model didn't reach it; or the same review finding recurs across rounds; or one dimension (a language, a provider) underperforms regardless of which feature you target | Reorganize — consolidate duplicated facts into one table, split a monolith file, fix the routing — rather than adding more of the unreached content |
+| **Variance** | Pass<->fail flips between identical-code runs are as large as the round-over-round delta | You're at the noise floor on this lever. Report best-so-far; offer to raise reps or change target |
+
+A failure that fits none of these is itself a signal: the artifact you're tuning may not be the bottleneck for that slice — offer to change target rather than forcing it into a bucket.
+
+Write the bucket counts to `vN/change.md` in place of a content diff for that round, and tell the user: N of the remaining M failures aren't artifact gaps — here's what each cluster needs. Then dispatch per bucket rather than running another content round against all of them.
+
+## Two patterns categorization surfaces
+
+- **The long tail.** The analyzer's "single behavior that most often costs the grade" is worst-bucket-first and never reaches a tail of many small buckets each costing one or two cases. If categorization shows a dozen dimensions each contributing <=2 failures and none of them have artifact coverage, a one-shot **breadth pass** — draft minimal coverage for every uncovered dimension in parallel, apply all at once — covers more ground in one round than the serial loop will in ten. This deliberately breaks one-change-per-round: the dimensions are independent, the question is coverage not attribution, and no single one would move the score enough to measure on its own.
+- **Mid-run grader drift.** Step 0.5 proved the eval was trustworthy at the start. A rubric that's subtly wrong for one feature, or a canonical answer that's gone stale, won't show up as an implausible jump — it shows up as a feature that won't move no matter what content you add. When one bucket resists three rounds of content that looks correct to you, re-read its rubric before writing round four — and if you do change it, re-grade everything, quantify the shift, and decide with the user whether the existing rounds still stand.
