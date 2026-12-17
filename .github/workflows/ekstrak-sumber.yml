@@ -1,0 +1,30 @@
+name: Ekstrak sumber aplikasi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip source
+        run: |
+          set -e
+          mkdir -p sumber/browser-ringan sumber/pejuh sumber/satu-pintu sumber/studio-ai-pro
+          unzip -o -q sumber/sumber-browser-ringan-olivia.zip -d sumber/browser-ringan
+          unzip -o -q sumber/sumber-pejuh-olivia-ai-android.zip -d sumber/pejuh
+          unzip -o -q sumber/sumber-satu-pintu-olivia.zip -d sumber/satu-pintu
+          unzip -o -q sumber/sumber-studio-ai-pro-android.zip -d sumber/studio-ai-pro
+          find sumber -type d -name .git -prune -exec rm -rf {} +
+          find sumber -type d -name build -prune -exec rm -rf {} +
+          find sumber -type d -name .gradle -prune -exec rm -rf {} +
+          find sumber -name local.properties -delete
+          find sumber -maxdepth 3 -type f | sort | head -n 200
+      - name: Commit hasil ekstraksi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sumber
+          git diff --cached --quiet && echo "Tidak ada perubahan" || git commit -m "Ekstrak source code publik untuk F-Droid"
+          git push
