@@ -1,6 +1,8 @@
 # Daftar Link Website & Aplikasi Olivia Galery Kediri
 Per 17 Desember 2026
 
+Aturan minimum order (17 Desember 2026): Shopee tanpa batas minimum; luar Shopee minimum 50 pcs. Promo diskon 25RB tetap syarat minimum 100 pcs.
+
 ## A. Website utama toko
 1. Katalog utama: https://olivia-galery-kediri.netlify.app/
 2. Katalog cadangan Cloudflare: https://olivia-galery-kediri.pages.dev/
@@ -41,11 +43,11 @@ Per 17 Desember 2026
 ## E. Aplikasi Android (APK)
 1. Pejuh & Olivia AI v1.4 — burung hidup di layar HP
 2. Satu Pintu Olivia v1.7 — sinkron web live, ada Nota
-3. Studio AI Pro — sinkron web live
-4. Browser Ringan Olivia v1.1 — Mode Developer ala Kiwi
+3. Studio AI Pro — sinkron web live (Editor Video Pro + Auto Edit Pro + Desain Canva Pro via Prompt)
+4. Browser Ringan Olivia v2.1 — mode detail ala Chrome, Tor lewat Orbot, VPN sistem, 12 ekstensi bawaan
 
 ## F. Aplikasi/ruang Muse
-1. Studio AI Pro (studio-ai-pro) — Editor Video Pro + Auto Edit Pro
+1. Studio AI Pro (studio-ai-pro) — Editor Video Pro + Auto Edit Pro + Desain Canva Pro via Prompt (otomatis dari prompt)
 2. Olivia AI (olivia-ai) — adik Pejuh, sekretaris
 3. Kantor 3D (kantor-3d-olivia-galery) — 17 pekerja, Rekam Layar Premium
 4. Kasir Olivia Galery (kasir-olivia-galery) — 27 produk + tab Nota
