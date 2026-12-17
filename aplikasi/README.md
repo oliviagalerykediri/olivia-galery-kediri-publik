@@ -14,8 +14,14 @@ Tekan tulisan **⬇ Download** di bawah ini, file APK langsung terunduh ke HP. T
    [⬇ Download Satu-Pintu-Olivia.apk](https://github.com/oliviagalerykediri/olivia-galery-kediri-publik/raw/refs/heads/main/aplikasi/Satu-Pintu-Olivia.apk)
 3. **Studio AI Pro** — sinkron web live
    [⬇ Download Studio-AI-Pro.apk](https://github.com/oliviagalerykediri/olivia-galery-kediri-publik/raw/refs/heads/main/aplikasi/Studio-AI-Pro.apk)
-4. **Browser Ringan Olivia v1.1** — Mode Developer ala Kiwi
+4. **Browser Ringan Olivia v2.1** — Mode Developer ala Kiwi
    [⬇ Download Browser-Ringan-Olivia.apk](https://github.com/oliviagalerykediri/olivia-galery-kediri-publik/raw/refs/heads/main/aplikasi/Browser-Ringan-Olivia.apk)
+
+## Aturan minimum baru
+
+- Shopee: tanpa minimum.
+- Luar Shopee: min. 50 pcs.
+- Promo diskon 25RB: tetap min. 100 pcs.
 
 ## Catatan
 
